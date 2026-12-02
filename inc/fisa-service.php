@@ -322,7 +322,7 @@ function p3d_fisa_item_row( $i, $it, $devices ) {
 			<option value="manopera" <?php selected( $it['type'], 'manopera' ); ?>>Manoperă</option>
 		</select></td>
 		<td><input type="text" name="<?php echo esc_attr( $n ); ?>[desc]" value="<?php echo esc_attr( $it['desc'] ); ?>" placeholder="ex. Hotend complet / Diagnoză și calibrare"></td>
-		<td><input type="number" step="1" min="0" class="p3d-qty" name="<?php echo esc_attr( $n ); ?>[qty]" value="<?php echo esc_attr( $it['qty'] ); ?>"></td>
+		<td><input type="number" step="0.01" min="0" class="p3d-qty" name="<?php echo esc_attr( $n ); ?>[qty]" value="<?php echo esc_attr( $it['qty'] ); ?>"></td>
 		<td><input type="number" step="0.01" min="0" class="p3d-price" name="<?php echo esc_attr( $n ); ?>[price]" value="<?php echo esc_attr( $it['price'] ); ?>"></td>
 		<td class="p3d-line">—</td>
 		<td><button type="button" class="button-link p3d-del-item" aria-label="Șterge rândul">×</button></td>
