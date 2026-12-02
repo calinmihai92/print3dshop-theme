@@ -181,6 +181,10 @@ add_action( 'manage_' . P3D_FISA_CPT . '_posts_custom_column', function ( $col, 
 	} elseif ( 'p3d_st' === $col ) {
 		$s = p3d_fisa_statuses()[ p3d_fisa_status( $id ) ];
 		printf( '<span style="color:%s;font-weight:600">%s</span>', esc_attr( $s[1] ), esc_html( $s[0] ) );
+		$seen = p3d_lv_summary( $id, '_p3d', true );
+		if ( $seen ) {
+			echo '<br><small style="color:#6b7280">' . esc_html( $seen ) . '</small>';
+		}
 	}
 }, 10, 2 );
 
@@ -354,6 +358,13 @@ function p3d_fisa_box_send( $post ) {
 	if ( $sent ) {
 		echo '<p>Ultima trimitere: ' . esc_html( wp_date( 'j M Y, H:i', $sent ) ) . '</p>';
 	}
+	$seen = p3d_lv_summary( $post->ID, '_p3d' );
+	if ( $seen ) {
+		$wait = in_array( p3d_fisa_status( $post->ID ), array( 'trimisa', 'modificata', 'intrebari' ), true );
+		echo '<div class="p3d-alert ' . ( $wait ? 'warn' : 'ok' ) . '"><strong>' . ( $wait ? 'Văzută, dar neconfirmată' : 'Văzută de client' ) . '</strong><br>' . esc_html( $seen ) . '</div>';
+	} elseif ( $sent ) {
+		echo '<p class="description">Clientul nu a deschis încă linkul.</p>';
+	}
 	if ( $conf ) {
 		echo '<div class="p3d-alert ok"><strong>Confirmare client</strong><br>' . esc_html( $conf['name'] ) . '<br>' . esc_html( wp_date( 'j M Y, H:i:s', $conf['t'] ) ) . '<br><small>IP ' . esc_html( $conf['ip'] ) . ' · total confirmat ' . esc_html( p3d_money( $conf['total'] ) ) . '</small></div>';
 	}
@@ -387,7 +398,8 @@ function p3d_fisa_box_log( $post ) {
 	$labels = array(
 		'creata'     => 'Fișă creată',
 		'trimisa'    => 'Trimisă clientului',
-		'login'      => 'Clientul a deschis fișa',
+		'login'      => 'Clientul s-a autentificat',
+		'deschisa'   => 'Văzută de client',
 		'confirmata' => 'Confirmată de client',
 		'intrebare'  => 'Întrebare de la client',
 		'modificata' => 'Modificată după confirmare',
@@ -645,6 +657,7 @@ add_action( 'template_redirect', function () {
 	}
 
 	if ( ! p3d_fisa_authed( $id ) ) {
+		p3d_fisa_track( $id, 'Link deschis (pagina cu parolă)' );
 		p3d_fisa_render( $id, 'login' );
 		exit;
 	}
@@ -703,9 +716,23 @@ add_action( 'template_redirect', function () {
 		exit;
 	}
 
+	p3d_fisa_track( $id, 'Fișa vizualizată' );
 	p3d_fisa_render( $id, 'view' );
 	exit;
 }, 1 );
+
+function p3d_fisa_track( $id, $label ) {
+	$d = p3d_fisa_get( $id );
+	p3d_lv_track(
+		$id,
+		'_p3d',
+		function ( $i, $t ) {
+			p3d_fisa_log( $i, 'deschisa', $t );
+		},
+		$label,
+		'Deschisă: fișa ' . get_post_meta( $id, '_p3d_number', true ) . ' — ' . $d['client']['name']
+	);
+}
 
 function p3d_fisa_render( $id, $mode, $error = '' ) {
 	add_filter( 'pre_get_document_title', function () use ( $id ) {

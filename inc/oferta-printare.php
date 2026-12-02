@@ -240,6 +240,10 @@ add_action( 'manage_' . P3D_OF_CPT . '_posts_custom_column', function ( $col, $i
 	} elseif ( 'of_st' === $col ) {
 		$s = p3d_of_statuses()[ p3d_of_status( $id ) ];
 		printf( '<span style="color:%s;font-weight:600">%s</span>', esc_attr( $s[1] ), esc_html( $s[0] ) );
+		$seen = p3d_lv_summary( $id, '_p3d_of', true );
+		if ( $seen ) {
+			echo '<br><small style="color:#6b7280">' . esc_html( $seen ) . '</small>';
+		}
 	}
 }, 10, 2 );
 
@@ -754,6 +758,8 @@ add_action( 'template_redirect', function () {
 	if ( ! $id ) {
 		echo '<div class="card fisa-card center"><h1 class="h2">Oferta nu a fost găsită</h1><p>Verificați linkul primit sau sunați-ne la <a href="' . esc_attr( p3d_tel() ) . '">' . esc_html( p3d_opt( 'phone' ) ) . '</a>.</p></div>';
 	} else {
+		$d = p3d_of_get( $id );
+		p3d_lv_track( $id, '_p3d_of', 'p3d_of_log', 'Oferta deschisă de client', p3d_of_accept_valid( $id ) ? '' : 'Deschisă: oferta ' . get_post_meta( $id, '_p3d_of_number', true ) . ( $d['client']['name'] ? ' — ' . $d['client']['name'] : '' ) );
 		p3d_of_render( $id );
 	}
 	echo '</div></section>';

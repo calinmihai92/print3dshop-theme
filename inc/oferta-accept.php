@@ -54,6 +54,12 @@ function p3d_of_box_accept( $post ) {
 		echo '<div class="p3d-alert warn"><strong>Întrebare de la client</strong> (' . esc_html( wp_date( 'j M, H:i', $q['t'] ) ) . ')<br>' . nl2br( esc_html( $q['msg'] ) ) . '</div>';
 	}
 
+	$seen = p3d_lv_summary( $post->ID, '_p3d_of' );
+	if ( $seen ) {
+		echo '<div class="p3d-alert ' . ( $ok ? 'ok' : 'warn' ) . '"><strong>' . ( $ok ? 'Văzută de client' : 'Văzută, dar neacceptată' ) . '</strong><br>' . esc_html( $seen ) . '</div>';
+	} elseif ( 'ciorna' !== p3d_of_status( $post->ID ) ) {
+		echo '<p class="description">Clientul nu a deschis încă linkul.</p>';
+	}
 	echo '<p><strong>Link pentru client</strong><br><input type="text" readonly class="widefat p3d-copy" value="' . esc_attr( $url ) . '"></p>';
 	if ( ! $ok ) {
 		$msg = p3d_of_accept_msg( $post->ID );
