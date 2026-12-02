@@ -57,7 +57,7 @@ function p3d_of_box_accept( $post ) {
 	$seen = p3d_lv_summary( $post->ID, '_p3d_of' );
 	if ( $seen ) {
 		echo '<div class="p3d-alert ' . ( $ok ? 'ok' : 'warn' ) . '"><strong>' . ( $ok ? 'Văzută de client' : 'Văzută, dar neacceptată' ) . '</strong><br>' . esc_html( $seen ) . '</div>';
-	} elseif ( 'ciorna' !== p3d_of_status( $post->ID ) ) {
+	} elseif ( ! $ok && 'ciorna' !== p3d_of_status( $post->ID ) && (int) get_post_modified_time( 'U', true, $post->ID ) >= P3D_LV_SINCE ) {
 		echo '<p class="description">Clientul nu a deschis încă linkul.</p>';
 	}
 	echo '<p><strong>Link pentru client</strong><br><input type="text" readonly class="widefat p3d-copy" value="' . esc_attr( $url ) . '"></p>';

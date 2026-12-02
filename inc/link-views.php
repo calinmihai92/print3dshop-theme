@@ -10,6 +10,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/** De când se urmăresc deschiderile (v1.3.22). */
+define( 'P3D_LV_SINCE', 1796221800 );
+
 function p3d_lv_ua() {
 	return substr( sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ?? '' ) ), 0, 250 ); // phpcs:ignore
 }

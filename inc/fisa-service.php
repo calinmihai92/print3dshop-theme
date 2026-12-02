@@ -362,7 +362,7 @@ function p3d_fisa_box_send( $post ) {
 	if ( $seen ) {
 		$wait = in_array( p3d_fisa_status( $post->ID ), array( 'trimisa', 'modificata', 'intrebari' ), true );
 		echo '<div class="p3d-alert ' . ( $wait ? 'warn' : 'ok' ) . '"><strong>' . ( $wait ? 'Văzută, dar neconfirmată' : 'Văzută de client' ) . '</strong><br>' . esc_html( $seen ) . '</div>';
-	} elseif ( $sent ) {
+	} elseif ( $sent && ! $conf && $sent >= P3D_LV_SINCE ) {
 		echo '<p class="description">Clientul nu a deschis încă linkul.</p>';
 	}
 	if ( $conf ) {
