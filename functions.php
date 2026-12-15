@@ -165,6 +165,23 @@ add_action( 'template_redirect', function () {
 		return;
 	}
 	$path = trim( (string) wp_parse_url( $_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH ), '/' ); // phpcs:ignore
+
+	// Adrese vechi (tema anterioară) care încă apar în Google: le trimitem spre pagina nouă potrivită.
+	$old = array(
+		'home-printing-services'     => '/services/printare-3d-personalizata/',
+		'portfolio/plastic-printing' => '/services/printare-3d-personalizata/',
+		'portfolio/metal-printing'   => '/services/printare-3d-personalizata/',
+		'portfolio/3d-wall-panels'   => '/services/printare-3d-personalizata/',
+		'portfolio_group/robots'     => '/services/printare-3d-personalizata/',
+		'services_group/servicii'    => '/our-services/',
+	);
+	foreach ( $old as $from => $to ) {
+		if ( $path === $from || 0 === strpos( $path, $from . '/' ) ) {
+			wp_safe_redirect( home_url( $to ), 301 );
+			exit;
+		}
+	}
+
 	$slug = sanitize_title( basename( $path ) );
 	if ( '' === $slug ) {
 		return;
