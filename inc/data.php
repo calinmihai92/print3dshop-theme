@@ -85,6 +85,14 @@ function p3d_services() {
 					array( 'upload', 'Fișiere STL, 3MF, STEP, OBJ', 'Trimite modelul pe WhatsApp sau pe email. Nu ai fișier? Îl proiectăm noi, după o schiță, o poză sau piesa originală.' ),
 				),
 			),
+			'text'     => array(
+				'title' => array( 'Servicii de printare 3D ', 'în București și în toată țara' ),
+				'paras' => array(
+					'Print 3D Shop este un atelier de printare 3D din București, Sector 2 (Șoseaua Iancului nr. 53). Printăm la comandă piese tehnice, prototipuri, piese de schimb, carcase, suporturi, machete, figurine și obiecte personalizate, pentru clienți persoane fizice și firme. Lucrăm pe imprimante Bambu Lab P1S, cu un volum de până la 25 × 25 × 25 cm pe piesă și o rezoluție de strat de 0,08–0,28 mm.',
+					'Pentru printare 3D în București poți ridica piesele direct de la atelier. Dacă ești din altă localitate, ne trimiți fișierul pe WhatsApp sau pe email, primești prețul și ți le trimitem prin curier oriunde în România. Nu ai fișier 3D? Pornim de la o schiță, o poză cu cote sau piesa originală și facem noi modelul.',
+					'Prețul printării 3D se calculează simplu: materialul folosit (de la 1 leu/gram pentru PLA) plus timpul de printare (15 lei/oră). Fără comandă minimă și fără costuri ascunse: îți spunem prețul exact înainte de printare, după ce vedem modelul.',
+				),
+			),
 			'whatTitle' => array( 'Pentru ', 'ce printăm' ),
 			'what'     => array(
 				array( 'cube', 'Prototipuri', 'Testezi forma și funcția unui produs înainte de producție.' ),

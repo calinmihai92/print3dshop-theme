@@ -240,6 +240,52 @@ add_filter( 'rank_math/opengraph/facebook/og_description', function ( $d ) {
 }, 20 );
 
 /**
+ * Service ca date structurate pe paginile de servicii (furnizor = afacerea locală, zonă = București + România).
+ */
+add_action( 'wp_head', function () {
+	if ( ! is_singular( 'cpt_services' ) ) {
+		return;
+	}
+	$slug = get_post_field( 'post_name', get_queried_object_id() );
+	$s    = p3d_service( $slug );
+	if ( ! $s ) {
+		return;
+	}
+	$data = array(
+		'@context'    => 'https://schema.org',
+		'@type'       => 'Service',
+		'name'        => trim( $s['h1a'] . ' ' . $s['h1b'] ),
+		'serviceType' => $s['label'],
+		'description' => $s['lead'],
+		'url'         => get_permalink(),
+		'provider'    => array( '@id' => home_url( '/#business' ) ),
+		'areaServed'  => array(
+			array( '@type' => 'City', 'name' => 'București' ),
+			array( '@type' => 'Country', 'name' => 'România' ),
+		),
+	);
+	$key = array_search( $slug, wp_list_pluck( p3d_prices(), 'service' ), true );
+	if ( $key ) {
+		$offers = array();
+		foreach ( p3d_prices()[ $key ]['rows'] as $r ) {
+			if ( preg_match( '/([0-9]+(?:,[0-9]+)?)\s*lei/u', $r[2], $m ) ) {
+				$offers[] = array(
+					'@type'         => 'Offer',
+					'name'          => $r[0] . ( $r[1] ? ' — ' . $r[1] : '' ),
+					'priceCurrency' => 'RON',
+					'price'         => str_replace( ',', '.', $m[1] ),
+					'description'   => $r[2],
+				);
+			}
+		}
+		if ( $offers ) {
+			$data['offers'] = $offers;
+		}
+	}
+	echo '<script type="application/ld+json">' . wp_json_encode( $data, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES ) . '</script>' . "\n";
+}, 29 );
+
+/**
  * FAQ ca date structurate pe paginile de servicii și pe prima pagină.
  */
 add_action( 'wp_head', function () {

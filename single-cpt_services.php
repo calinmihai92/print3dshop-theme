@@ -72,6 +72,17 @@ get_header();
 	</div>
 </section>
 
+<?php if ( ! empty( $s['text'] ) ) : ?>
+	<section class="section">
+		<div class="wrap svc-text">
+			<h2 class="h2"><?php echo esc_html( $s['text']['title'][0] ); ?><em><?php echo esc_html( $s['text']['title'][1] ); ?></em></h2>
+			<?php foreach ( $s['text']['paras'] as $para ) : ?>
+				<p><?php echo esc_html( $para ); ?></p>
+			<?php endforeach; ?>
+		</div>
+	</section>
+<?php endif; ?>
+
 <?php
 $p3d_photos = array_filter( (array) ( $s['photos'] ?? array() ), 'wp_attachment_is_image' );
 if ( $p3d_photos ) :
